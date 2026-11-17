@@ -1,0 +1,46 @@
+---
+name: gff-to-mss
+description: Use when converting a genome annotation in GFF3 or GTF (from AUGUSTUS, BRAKER, Helixer, Liftoff, MAKER, funannotate, Tiberius, GeneMark and similar, or a hand-curated GFF3) plus the genome FASTA into DDBJ MSS submission files (.ann + FASTA), or when gff2mss, gff_normalize, gff_validate, gff_repair or gff_from_tool fail or drop features.
+---
+
+# GFF3/GTF annotation → DDBJ MSS (.ann + FASTA)
+
+Make the GFF canonical, check it, repair what is safe, convert with `gff2mss`, then validate. Work on copies; never edit the submitter's originals.
+
+## Prerequisites
+
+- `ddbj-submission-tools` 0.1.1 or later (`gff2mss --help` works). Install: `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.1.1"`, or use `ghcr.io/ddbj/ddbj-submission-tools:<version>`.
+- Metadata files from the `prepare-mss-inputs` skill: the common JSON and, for chromosomes/organelles/plasmids, a sequence role file. Metadata is handled exactly as in `mss_builder`.
+- A gff2mss config (`--mss-config` TOML): `[locus_tag] prefix` (the BioProject's locus_tag prefix) is required; `[cds] transl_table`, `[product]`, `[transcript]` are optional. See the README section "gff2mss Usage" (https://github.com/ddbj/ddbj-submission-tools) and `examples/gff2mss/mss.toml`. Do not put organism, source or gap settings in the TOML — they belong in the common JSON.
+
+## Procedure
+
+0. **Copy** the GFF and FASTA into a work directory. Check that the GFF seqids equal the FASTA sequence names (`grep '^>'` vs column 1). FASTA names become the MSS entry names; if they should be renamed, rename both files consistently now and tell the submitter.
+1. **Raw gene-predictor output only:** `gff_from_tool <tool> IN.gff --out std.gff3 --report tool.txt`. Run `gff_from_tool` with no arguments to list the tools. Skip for files that already are gene → mRNA → CDS/exon GFF3.
+2. **Normalize:** `gff_normalize --gff IN.gff3 --fasta GENOME.fa --taxid <NCBI taxid of the organism> --out norm.gff3 --report normalize.txt`. Look up the taxid of the organism in the common JSON (NCBI Taxonomy); without it `gff_validate` stops with `missing-species-taxid`. Read the report.
+3. **Check:** `gff_validate --gff norm.gff3`. Any `ERROR` line stops the procedure: fix the cause (usually in the input) and repeat from step 2. Warnings may remain; mention them. A `region` (sequence-region) feature flagged as not an INSDC type is expected: source information comes from the common JSON.
+4. **Repair:**
+   - Preview: `gff_repair --gff norm.gff3 --fasta GENOME.fa --detect --json`.
+   - Apply the non-destructive set: `gff_repair --gff norm.gff3 --fasta GENOME.fa --apply all --out repaired.gff3 --report repair.txt`.
+   - Operations marked `[destructive]` in `gff_repair --list` delete features or record a judgment (e.g. `short-intron-artificial-location`, `add-inference`). Run one only after the submitter agrees, naming it explicitly, as a separate step after `--apply all`.
+5. **Convert:** `gff2mss --gff repaired.gff3 --fasta GENOME.fa --mss-config mss.toml --common common.json [--sequence_roles roles.tsv] --out out/NAME`. Read every `[gff2mss] WARNING` line: `missing-sequence`, and `root-ignored` for any type other than `region`, mean features were not converted; `moved-to-common` means a TOML section belongs in the common JSON.
+6. **Validate** the `out/` directory with the `validate-mss` skill. ANN2542 (an mRNA and its CDS share a locus_tag without a `/gene`) is expected for gff2mss output; tell the submitter it needs no action.
+
+## Decisions that belong to the submitter
+
+| Situation | Ask |
+|---|---|
+| The GFF already has `locus_tag` attributes | gff2mss keeps them and then ignores `[locus_tag] prefix` without a warning (the validator does not check the prefix either). Keep them, or remove them so new tags with the submitter's prefix are assigned? Never strip them silently |
+| Seqids look like INSDC/RefSeq accessions (`BDQV01000200.1`, `NC_001133.9`, `NW_…`), FASTA headers read like a database record ("… complete sequence"), or the GFF has `protein_id` values | The data may already be public. Is this a new submission of the submitter's own data? Should entries get the submitter's own names? |
+| Functional descriptions are only in `Note`/`description` | gff2mss writes `product` from the `product` attribute or the `[product] map` TSV; otherwise `hypothetical protein`. Offer a product map |
+| Several transcripts per gene | `[transcript] mode`: `nonredundant` (default), `minimal`, `full` |
+| Validator warnings about gene models (very short introns, shared exons, duplicate locus_tags) | Report them with the coordinates; the fix is a biological decision |
+
+## Common mistakes
+
+| Mistake | Instead |
+|---|---|
+| Running gff2mss on raw predictor output | `gff_from_tool`, then `gff_normalize` |
+| Continuing past a `gff_validate` ERROR | Fix and rerun from normalize |
+| `--apply` with a destructive operation without asking | Preview, ask, then apply it by name |
+| Hand-editing the `.ann` afterwards | Change the GFF, TOML or common JSON and convert again |
