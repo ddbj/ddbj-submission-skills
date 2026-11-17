@@ -1,0 +1,12 @@
+{
+  "name": "ddbj-submission-skills",
+  "version": "0.1.0",
+  "description": "Prepare DDBJ MSS submission files (.ann + FASTA) from your data and check them with ddbj-validator, using public information only",
+  "author": {
+    "name": "Bioinformation and DDBJ Center"
+  },
+  "homepage": "https://github.com/ddbj/ddbj-submission-skills",
+  "repository": "https://github.com/ddbj/ddbj-submission-skills",
+  "license": "MIT",
+  "keywords": ["ddbj", "insdc", "submission", "mss", "gff3", "genome annotation"]
+}

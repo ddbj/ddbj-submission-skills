@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ddbj-submission-skills",
+  "description": "Skills for preparing and checking DDBJ nucleotide sequence submission files",
+  "owner": {
+    "name": "Bioinformation and DDBJ Center"
+  },
+  "plugins": [
+    {
+      "name": "ddbj-submission-skills",
+      "description": "Prepare DDBJ MSS submission files (.ann + FASTA) from your data and check them with ddbj-validator, using public information only",
+      "source": "./plugins/ddbj-submission-skills",
+      "category": "science"
+    }
+  ]
+}
