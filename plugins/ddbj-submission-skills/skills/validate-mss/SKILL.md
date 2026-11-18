@@ -49,6 +49,8 @@ ddbj-validator ddbj submission -o validation -n -f -j 1 </dev/null
 
 `ann_fix --ann NAME.ann --report validation/reports/validation_report_details.txt --detect --json` groups the findings by code with the affected features. Its suggested default operation per code is only a suggestion (and may be written in Japanese): check it against the actual features before repeating it, and translate it for the submitter.
 
+For each finding, look its code up in the `submission-cards` skill first; when a card exists, follow its decision.
+
 ## Report to the submitter
 
 1. **Errors** (must be fixed before submission), each with the code, the line, and which input file to change (common JSON, GFF, TOML, FASTA). When the files were made with a tool and its inputs are available, fix the inputs and regenerate. Edit the `.ann` itself only when there are no such inputs, and only with the submitter's agreement.
