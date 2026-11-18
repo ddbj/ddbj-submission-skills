@@ -11,6 +11,7 @@ DDBJ に塩基配列を登録するためのファイル（MSS 形式の `.ann` 
 | `prepare-mss-inputs` | 登録の種類と手元のデータを聞いて使うツールを決め、入力ファイル（common JSON、sequence role ファイル、gff2mss の設定など）を一緒に作る |
 | `gff-to-mss` | 遺伝子予測ツールの GFF/GTF を正準 GFF3 に整え、MSS の `.ann` と FASTA に変換する |
 | `validate-mss` | `.ann` と FASTA を ddbj-validator で検証し、結果を読んで次にすることをまとめる |
+| `submission-cards` | DDBJ のキュレーターがまとめた「カード」（指摘ごとの確かめ方と直し方）を、validator の指摘やファイルの問題から引く |
 
 ## インストール（Claude Code）
 
@@ -28,6 +29,17 @@ DDBJ に塩基配列を登録するためのファイル（MSS 形式の `.ann` 
   - コンテナ：`ghcr.io/ddbj/ddbj-submission-tools:0.1.3`
 - [ddbj-validator](https://github.com/ddbj/ddbj-validator)（`validate-mss` で使う）
   - コンテナ：`ghcr.io/ddbj/ddbj-validator`、または pip（リポジトリの README を参照）
+
+## カード
+
+`plugins/ddbj-submission-skills/skills/submission-cards/cards/<id>.md` が 1 枚のカードです。先頭の YAML に、何で気づくか（`triggers`）、誰が決めるか（`decision`）、直し方（`fix`）を書き、本文に確かめ方と直し方を書きます。カードは DDBJ のキュレーターが査定の経験から書き、承認を経てここに加えます。
+
+検査と索引の更新（PyYAML が必要）：
+
+```bash
+python3 scripts/cards.py check plugins/ddbj-submission-skills/skills/submission-cards --repo public
+python3 scripts/cards.py index plugins/ddbj-submission-skills/skills/submission-cards
+```
 
 ## 注意
 
@@ -52,6 +64,7 @@ Skills for preparing and checking DDBJ nucleotide sequence submission files (MSS
 | `prepare-mss-inputs` | Asks what you are submitting and what data you have, picks the tool, and writes its input files with you (common JSON, sequence role file, gff2mss config, ...) |
 | `gff-to-mss` | Turns a gene predictor's GFF/GTF into canonical GFF3 and converts it to MSS `.ann` + FASTA |
 | `validate-mss` | Runs ddbj-validator on `.ann` + FASTA, reads the reports, and summarizes what to do next |
+| `submission-cards` | Looks up "cards" written by DDBJ curators — how to check and fix a validator finding or a file problem |
 
 ### Install (Claude Code)
 
@@ -69,6 +82,17 @@ The skills follow the Agent Skills format, so other agents can load the director
   - container: `ghcr.io/ddbj/ddbj-submission-tools:0.1.3`
 - [ddbj-validator](https://github.com/ddbj/ddbj-validator) (used by `validate-mss`)
   - container: `ghcr.io/ddbj/ddbj-validator`, or pip (see its README)
+
+### Cards
+
+Each `plugins/ddbj-submission-skills/skills/submission-cards/cards/<id>.md` is one card. Its YAML front matter says what triggers it (`triggers`), who decides (`decision`) and how to fix it (`fix`); the body explains how to check and fix. DDBJ curators write cards from their review experience, and they are added here after approval.
+
+Check the cards and rebuild the index (needs PyYAML):
+
+```bash
+python3 scripts/cards.py check plugins/ddbj-submission-skills/skills/submission-cards --repo public
+python3 scripts/cards.py index plugins/ddbj-submission-skills/skills/submission-cards
+```
 
 ### Notes
 
