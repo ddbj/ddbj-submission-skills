@@ -11,7 +11,7 @@ Interview the submitter, pick the tool, write its input files from the tool's ow
 
 ## Prerequisites
 
-- `ddbj-submission-tools` 0.1.1 or later. Check with `mss_builder --help` (pip install) or run the commands in `ghcr.io/ddbj/ddbj-submission-tools:<version>`. Install: `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.1.1"`.
+- `ddbj-submission-tools` 0.1.3 or later. Check with `mss_builder --help` (pip install) or run the commands in `ghcr.io/ddbj/ddbj-submission-tools:<version>`. Install: `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.1.3"`.
 - README: https://github.com/ddbj/ddbj-submission-tools (sections "Common JSON File" incl. DATE, SOURCE and ASSEMBLY_GAP, "Sequence Role File", "Submission Categories", and one section per tool; the same content is in Japanese first). Examples: the repository's `examples/<tool>/` directory.
 
 ## 1. Pick the tool
@@ -61,5 +61,5 @@ Run the tool once (e.g. `mss_builder assembly.fasta --common common.json -o out 
 | Prefecture appended to `city` | Use `state` |
 | Writing JSON keys from memory | Copy the example file and edit it |
 | Stopping when the tool exits 0 | Clear its warnings, then validate |
-| Taking a clean run as complete while N runs are unanswered | Without `ASSEMBLY_GAP` no `assembly_gap` features are written and the tool does not warn; keep the gap question open in your summary |
+| Taking a clean run as complete while N runs are unanswered | Without `ASSEMBLY_GAP` no `assembly_gap` features are written. The tool warns only about runs of 100 N or more; shorter runs pass silently. Keep the gap question open in your summary |
 | Sharing the files casually | They contain the submitter's contact details; say so |

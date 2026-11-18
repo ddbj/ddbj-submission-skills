@@ -9,7 +9,7 @@ Make the GFF canonical, check it, repair what is safe, convert with `gff2mss`, t
 
 ## Prerequisites
 
-- `ddbj-submission-tools` 0.1.1 or later (`gff2mss --help` works). Install: `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.1.1"`, or use `ghcr.io/ddbj/ddbj-submission-tools:<version>`.
+- `ddbj-submission-tools` 0.1.3 or later (`gff2mss --help` works). Install: `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.1.3"`, or use `ghcr.io/ddbj/ddbj-submission-tools:<version>`.
 - Metadata files from the `prepare-mss-inputs` skill: the common JSON and, for chromosomes/organelles/plasmids, a sequence role file. Metadata is handled exactly as in `mss_builder`.
 - A gff2mss config (`--mss-config` TOML): `[locus_tag] prefix` (the BioProject's locus_tag prefix) is required; `[cds] transl_table`, `[product]`, `[transcript]` are optional. See the README section "gff2mss Usage" (https://github.com/ddbj/ddbj-submission-tools) and `examples/gff2mss/mss.toml`. Do not put organism, source or gap settings in the TOML — they belong in the common JSON.
 
@@ -23,7 +23,7 @@ Make the GFF canonical, check it, repair what is safe, convert with `gff2mss`, t
    - Preview: `gff_repair --gff norm.gff3 --fasta GENOME.fa --detect --json`.
    - Apply the non-destructive set: `gff_repair --gff norm.gff3 --fasta GENOME.fa --apply all --out repaired.gff3 --report repair.txt`.
    - Operations marked `[destructive]` in `gff_repair --list` delete features or record a judgment (e.g. `short-intron-artificial-location`, `add-inference`). Run one only after the submitter agrees, naming it explicitly, as a separate step after `--apply all`.
-5. **Convert:** `gff2mss --gff repaired.gff3 --fasta GENOME.fa --mss-config mss.toml --common common.json [--sequence_roles roles.tsv] --out out/NAME`. Read every `[gff2mss] WARNING` line: `missing-sequence`, and `root-ignored` for any type other than `region`, mean features were not converted; `moved-to-common` means a TOML section belongs in the common JSON.
+5. **Convert:** `gff2mss --gff repaired.gff3 --fasta GENOME.fa --mss-config mss.toml --common common.json [--sequence_roles roles.tsv] --out out/NAME`. Read every `[gff2mss] WARNING` line: `missing-sequence`, and `root-ignored` for any type other than `region`, mean features were not converted; `moved-to-common` means a TOML section belongs in the common JSON; a `[WARNING] ... no ASSEMBLY_GAP` line means N runs got no gap features (ask about them as in `prepare-mss-inputs`). Introns and exons are not written (the mRNA/CDS joins imply them); set `[transcript] emit_intron = true` only when the submitter has a reason to list introns.
 6. **Validate** the `out/` directory with the `validate-mss` skill. ANN2542 (an mRNA and its CDS share a locus_tag without a `/gene`) is expected for gff2mss output; tell the submitter it needs no action.
 
 ## Decisions that belong to the submitter
