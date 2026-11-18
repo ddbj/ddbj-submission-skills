@@ -157,9 +157,36 @@ class TestCheck(Base):
         self.assertError("fake-submitter", "personal")
 
 
+    def test_unhashable_values_reported_not_crash(self):
+        for old, new in (("decision: auto", "decision: [auto]"),
+                         ("visibility: public-candidate", "visibility: [internal]"),
+                         ("tool: ann_fix", "tool: [ann_fix]"),
+                         ("op: misc", "op: [misc]")):
+            with self.subTest(new=new):
+                s = SkillDir()
+                self.addCleanup(s.cleanup)
+                s.edit("fake-auto-misc", old, new)
+                errs = check_cards(s.dir, "private")
+                self.assertTrue(any("fake-auto-misc" in e for e in errs), errs)
+
+    def test_impossible_date_reported_others_still_checked(self):
+        self.s.edit("fake-auto-misc", "updated: 2026-11-18", "updated: 2026-02-30")
+        self.s.edit("fake-submitter", "decision: submitter", "decision: maybe")
+        errs = self.errors()
+        self.assertTrue(any("fake-auto-misc" in e for e in errs), errs)
+        self.assertTrue(any("fake-submitter" in e and "decision" in e for e in errs), errs)
+
+    def test_non_utf8_card_reported(self):
+        self.s.card("fake-latin1").write_bytes("---\nid: caf\xe9\n---\n".encode("latin-1"))
+        self.assertError("fake-latin1", "UTF-8")
+
+
 class TestPersonalInfo(unittest.TestCase):
     def test_example_address_ok(self):
         self.assertEqual(find_personal_info("mail example@example.org or a@example.com"), [])
+
+    def test_example_address_in_japanese_text_ok(self):
+        self.assertEqual(find_personal_info("連絡はexample@example.orgまで"), [])
 
     def test_real_address_flagged(self):
         self.assertTrue(find_personal_info("taro@uni.ac.jp"))

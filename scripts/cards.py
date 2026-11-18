@@ -42,7 +42,7 @@ KNOWN_OPS = {
     },
 }
 
-EMAIL_RE = re.compile(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)")
+EMAIL_RE = re.compile(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)", re.ASCII)
 PHONE_RE = re.compile(r"(?<![\w.])\+?\(?\d{1,4}\)?(?:[- ]\(?\d{1,5}\)?){2,4}(?![\w.])")
 ALLOWED_DOMAINS = {"example.org", "example.com"}
 
@@ -66,14 +66,18 @@ def _split(text: str):
 def load_cards(cards_dir: Path) -> tuple[list[dict], list[str]]:
     cards, errors = [], []
     for path in sorted(Path(cards_dir).rglob("*.md")):
-        text = path.read_text(encoding="utf-8")
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            errors.append(f"{path.name}: not UTF-8 text")
+            continue
         head, body = _split(text)
         if head is None:
             errors.append(f"{path.name}: no front matter (expected '---' lines at the top)")
             continue
         try:
             meta = yaml.safe_load(head)
-        except yaml.YAMLError as exc:
+        except (yaml.YAMLError, ValueError) as exc:  # ValueError: e.g. updated: 2026-02-30
             errors.append(f"{path.name}: invalid YAML in front matter: {str(exc).splitlines()[0]}")
             continue
         if not isinstance(meta, dict):
@@ -85,6 +89,10 @@ def load_cards(cards_dir: Path) -> tuple[list[dict], list[str]]:
 
 def _str_list(v) -> bool:
     return isinstance(v, list) and bool(v) and all(isinstance(x, str) and x.strip() for x in v)
+
+
+def _in(value, allowed) -> bool:
+    return isinstance(value, str) and value in allowed
 
 
 def _check_card(card: dict, repo: str) -> list[str]:
@@ -129,7 +137,7 @@ def _check_card(card: dict, repo: str) -> list[str]:
             err("triggers.rule", "not allowed in the public repository (rule IDs are internal)")
 
     decision = m.get("decision")
-    if "decision" in m and decision not in DECISIONS:
+    if "decision" in m and not _in(decision, DECISIONS):
         err("decision", f"must be one of {sorted(DECISIONS)}")
 
     fix = m.get("fix")
@@ -137,7 +145,7 @@ def _check_card(card: dict, repo: str) -> list[str]:
         if not isinstance(fix, dict):
             err("fix", "must be a mapping with tool, op, args")
         else:
-            if fix.get("tool") not in TOOLS:
+            if not _in(fix.get("tool"), TOOLS):
                 err("fix.tool", f"must be one of {sorted(TOOLS)}")
             if not (isinstance(fix.get("op"), str) and fix["op"].strip()):
                 err("fix.op", "must be a non-empty string")
@@ -149,13 +157,13 @@ def _check_card(card: dict, repo: str) -> list[str]:
     if decision == "auto":
         if not isinstance(fix, dict):
             err("fix", "required when decision is auto")
-        elif fix.get("tool") not in KNOWN_OPS:
+        elif not _in(fix.get("tool"), KNOWN_OPS):
             err("fix.tool", "decision auto needs ann_fix or gff_repair")
-        elif fix.get("op") not in KNOWN_OPS[fix["tool"]]:
+        elif not _in(fix.get("op"), KNOWN_OPS[fix["tool"]]):
             err("fix.op", f"'{fix.get('op')}' is not a {fix['tool']} operation: {sorted(KNOWN_OPS[fix['tool']])}")
 
     vis = m.get("visibility")
-    if "visibility" in m and vis not in VISIBILITY[repo]:
+    if "visibility" in m and not _in(vis, VISIBILITY[repo]):
         err("visibility", f"must be one of {sorted(VISIBILITY[repo])} in the {repo} repository")
 
     if "authors" in m and not _str_list(m["authors"]):
@@ -238,7 +246,10 @@ def check_cards(skill_dir: Path, repo: str) -> list[str]:
     cards, errors = load_cards(skill_dir / "cards")
     seen: dict[str, Path] = {}
     for c in cards:
-        errors += _check_card(c, repo)
+        try:
+            errors += _check_card(c, repo)
+        except Exception as exc:  # a value of an unexpected type must not stop the other cards
+            errors.append(f"{c['path'].name}: cannot check: {exc!r}")
         if isinstance(c["id"], str):
             if c["id"] in seen:
                 errors.append(f"{c['path'].name}: id: duplicate id '{c['id']}' (also {seen[c['id']]})")
