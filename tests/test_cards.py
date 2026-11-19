@@ -85,6 +85,10 @@ class TestCheck(Base):
         self.s.edit("fake-auto-misc", "tool: ann_fix\n  op: misc", "tool: gff_repair\n  op: add-inference")
         self.assertEqual(self.errors(), [])
 
+    def test_ann_fix_collapse_repeats_accepted(self):
+        self.s.edit("fake-auto-misc", "op: misc", "op: collapse-repeats")
+        self.assertEqual(self.errors(), [])
+
     def test_validator_must_be_list_of_codes(self):
         self.s.edit("fake-auto-misc", "validator: [ANN4300]", "validator: ANN4300")
         self.assertError("fake-auto-misc", "triggers.validator")
