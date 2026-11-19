@@ -30,10 +30,10 @@ TOOLS = {"ann_fix", "gff_repair", "regenerate", "edit"}
 VISIBILITY = {"public": {"public"}, "private": {"internal", "public-candidate"}}
 PRIVATE_ONLY = ("spec_refs", "extends", "spec_proposal")
 
-# Operations a `decision: auto` card may name, as of ddbj-submission-tools 0.1.3.
+# Operations a `decision: auto` card may name, as of ddbj-submission-tools 0.1.5.
 # ann_fix has no --list; update this when the tools add operations.
 KNOWN_OPS = {
-    "ann_fix": {"misc", "artificial-location", "drop", "overlap-drop", "overlap-misc"},
+    "ann_fix": {"misc", "artificial-location", "drop", "overlap-drop", "overlap-misc", "collapse-repeats"},
     "gff_repair": {
         "utr-absent-to-partial-mrna", "missing-start-stop-to-partial-cds", "internal-stop-to-misc",
         "internal-utr-reconcile-exons", "internal-utr-drop-mrna", "duplicate-mrna-keep-longest-cds",

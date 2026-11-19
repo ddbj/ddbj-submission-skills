@@ -25,8 +25,8 @@ DDBJ に塩基配列を登録するためのファイル（MSS 形式の `.ann` 
 ## 必要なツール
 
 - [ddbj-submission-tools](https://github.com/ddbj/ddbj-submission-tools) 0.1.4 以上
-  - pip：`pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.1.4"`（Python 3.11 以上）
-  - コンテナ：`ghcr.io/ddbj/ddbj-submission-tools:0.1.4`
+  - pip：`pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.1.5"`（Python 3.11 以上）
+  - コンテナ：`ghcr.io/ddbj/ddbj-submission-tools:0.1.5`
 - [ddbj-validator](https://github.com/ddbj/ddbj-validator)（`validate-mss` で使う）
   - コンテナ：`ghcr.io/ddbj/ddbj-validator`、または pip（リポジトリの README を参照）
 
@@ -78,8 +78,8 @@ The skills follow the Agent Skills format, so other agents can load the director
 ### Required tools
 
 - [ddbj-submission-tools](https://github.com/ddbj/ddbj-submission-tools) 0.1.4 or later
-  - pip: `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.1.4"` (Python 3.11+)
-  - container: `ghcr.io/ddbj/ddbj-submission-tools:0.1.4`
+  - pip: `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.1.5"` (Python 3.11+)
+  - container: `ghcr.io/ddbj/ddbj-submission-tools:0.1.5`
 - [ddbj-validator](https://github.com/ddbj/ddbj-validator) (used by `validate-mss`)
   - container: `ghcr.io/ddbj/ddbj-validator`, or pip (see its README)
 
