@@ -66,8 +66,7 @@ class TestCheck(Base):
 
     def test_duplicate_id_reported(self):
         text = self.s.card("fake-submitter").read_text(encoding="utf-8")
-        (self.s.dir / "cards" / "sub").mkdir()
-        (self.s.dir / "cards" / "sub" / "fake-submitter.md").write_text(text, encoding="utf-8")
+        (self.s.dir / "cards" / "fake-submitter-copy.md").write_text(text, encoding="utf-8")
         self.assertError("fake-submitter", "duplicate")
 
     def test_auto_needs_known_op(self):
@@ -198,6 +197,15 @@ class TestPersonalInfo(unittest.TestCase):
     def test_location_not_phone(self):
         self.assertEqual(find_personal_info("join(1..1234,2000..3456) 2026-11-18 ANN4300"), [])
 
+    def test_space_separated_numbers_not_phone(self):
+        self.assertEqual(find_personal_info("contig lengths 120 4500 33000 120000"), [])
+        self.assertEqual(find_personal_info("0 100 200 300"), [])
+
+    def test_space_separated_phone_flagged(self):
+        self.assertTrue(find_personal_info("tel 03 1234 5678"))
+        self.assertTrue(find_personal_info("tel +81 55 981 0000"))
+        self.assertTrue(find_personal_info("tel (055) 981 0000"))
+
 
 class TestIndex(unittest.TestCase):
     def setUp(self):
@@ -228,6 +236,30 @@ class TestIndex(unittest.TestCase):
         with self.assertRaises(ValueError) as cm:
             update_index(self.s.dir)
         self.assertIn("cards-index:end", str(cm.exception))
+
+    def test_markers_in_wrong_order_raise(self):
+        skill = self.s.dir / "SKILL.md"
+        t = skill.read_text(encoding="utf-8")
+        t = t.replace("<!-- cards-index:start -->", "@@S@@").replace("<!-- cards-index:end -->", "<!-- cards-index:start -->")
+        skill.write_text(t.replace("@@S@@", "<!-- cards-index:end -->"), encoding="utf-8")
+        with self.assertRaises(ValueError) as cm:
+            update_index(self.s.dir)
+        self.assertIn("before", str(cm.exception))
+
+    def test_missing_skill_md_is_a_check_error(self):
+        (self.s.dir / "SKILL.md").unlink()
+        errs = check_cards(self.s.dir, "private")
+        self.assertTrue(any("SKILL.md" in e and "not found" in e for e in errs), errs)
+        with self.assertRaises(ValueError):
+            update_index(self.s.dir)
+
+    def test_card_in_subdirectory_reported_not_indexed(self):
+        sub = self.s.dir / "cards" / "drafts"
+        sub.mkdir()
+        (sub / "x.md").write_text((self.s.dir / "cards" / "fake-submitter.md").read_text(encoding="utf-8"), encoding="utf-8")
+        loaded, errs = load_cards(self.s.dir / "cards")
+        self.assertEqual(sorted(c["id"] for c in loaded), ["fake-auto-misc", "fake-submitter"])
+        self.assertTrue(any("drafts/x.md" in e and "directly" in e for e in errs), errs)
 
     def test_stale_index_is_a_check_error(self):
         errs = check_cards(self.s.dir, "private")

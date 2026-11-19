@@ -50,8 +50,19 @@ ALLOWED_DOMAINS = {"example.org", "example.com"}
 def find_personal_info(text: str) -> list[str]:
     """E-mail addresses (except example.org/com) and phone/fax numbers written with separators."""
     hits = [m.group(0) for m in EMAIL_RE.finditer(text) if m.group(1).lower() not in ALLOWED_DOMAINS]
-    hits += [m.group(0) for m in PHONE_RE.finditer(text) if sum(c.isdigit() for c in m.group(0)) >= 9]
+    hits += [m.group(0) for m in PHONE_RE.finditer(text) if _looks_like_phone(m.group(0))]
     return hits
+
+
+def _looks_like_phone(s: str) -> bool:
+    """At least 9 digits; numbers separated only by spaces count only in domestic form (03 1234 5678),
+    so lists such as contig lengths are not flagged."""
+    if sum(c.isdigit() for c in s) < 9:
+        return False
+    if s.startswith("+") or "-" in s or "(" in s:
+        return True
+    first = s.split()[0]
+    return len(first) >= 2 and first.startswith("0")
 
 
 def _split(text: str):
@@ -66,6 +77,9 @@ def _split(text: str):
 def load_cards(cards_dir: Path) -> tuple[list[dict], list[str]]:
     cards, errors = [], []
     for path in sorted(Path(cards_dir).rglob("*.md")):
+        if path.parent != Path(cards_dir):
+            errors.append(f"{path.relative_to(cards_dir)}: cards must sit directly in cards/ (not read)")
+            continue
         try:
             text = path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
@@ -219,10 +233,15 @@ def render_index(cards: list[dict]) -> str:
 
 
 def _index_parts(skill_md: Path):
+    if not skill_md.is_file():
+        raise ValueError(f"{skill_md}: not found")
     text = skill_md.read_text(encoding="utf-8")
     for marker in (START, END):
-        if marker not in text:
-            raise ValueError(f"{skill_md}: marker '{marker}' is missing")
+        if text.count(marker) != 1:
+            raise ValueError(f"{skill_md}: marker '{marker}' is missing" if marker not in text
+                             else f"{skill_md}: marker '{marker}' appears more than once")
+    if text.index(END) < text.index(START):
+        raise ValueError(f"{skill_md}: marker '{END}' comes before '{START}'")
     head, rest = text.split(START, 1)
     current, tail = rest.split(END, 1)
     return head, current, tail
