@@ -58,7 +58,6 @@ ddbj-submission-tools 0.3.0 or later has single-purpose scripts. Run them with `
 | Script | Use when |
 |---|---|
 | `check.assembly_gap ANN FASTA` | The FASTA has runs of N (AXS5290, or a genome assembly). Shows the gap lengths and suggests `estimated_length`; see the card `assembly-gap-missing` |
-| `check.organelle_ref ANN FASTA` | Entries with `/organelle` (mitochondrial or plastid genes, barcodes): misidentification and gene boundaries against complete genomes of the genus; see the `check-organelle-genes` skill |
 | `check.mat_peptide` | The `.ann` has mat_peptide features |
 | `check.short_complete_cds` | Short complete CDS may be fragments |
 | `check.strain --coll-dump coll_dump.txt` | A strain starts with a culture collection code (NCBI `pub/taxonomy/coll_dump.txt`) |
