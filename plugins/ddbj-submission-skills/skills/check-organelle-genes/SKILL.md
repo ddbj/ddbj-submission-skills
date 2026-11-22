@@ -35,8 +35,8 @@ Each entry lists the closest species (identity, aligned length). The thresholds 
 | `PARTIAL_MAP` | Part of the sequence (or all) does not align | Contamination, chimera, another organelle, or a nuclear copy (NUMT); ask |
 | `BOUNDARY` | A CDS / rRNA / tRNA end differs from the gene in the reference | Show the proposed location (if any); see Fix |
 | `CODON_START` | A 5'-partial CDS has a codon_start that does not fit the reference frame | Show the proposed value; see Fix |
-| `INCOMPLETE_STOP` | The CDS 3' end differs by 1–2 bases (T / TA stop completed by polyadenylation) | Information; usually fine |
-| `NO_REFERENCE`, `CLAIMED_ABSENT`, `BEST_MATCH`, `NOT_COMPARED`, `CAP_REACHED` | Not enough to compare (no genome, unnamed species `sp.`, ...) | Say what could not be checked |
+| `INCOMPLETE_STOP` | The CDS stops 1–2 bases before the reference stop and ends in T or TA (stop codon completed by polyadenylation) | Information; usually fine |
+| `NO_REFERENCE`, `CLAIMED_ABSENT`, `BEST_MATCH`, `NOT_COMPARED`, `CAP_REACHED` | Not enough to compare (no genome, unnamed species `sp.`, a reference gene with an intron or across the origin, ...) | Say what could not be checked |
 
 This check does not translate. For CDS, also check the genetic code: organelle CDS need `/transl_table` (e.g. 2 vertebrate and 5 invertebrate mitochondria, 11 plastids); with the default table 1, TGA reads as a stop. `python -m ddbj_submission_tools.nuc.inspect.cds_seq NAME.ann ENTRY --fasta NAME.fasta --translate` translates with the CDS's own `codon_start` and `transl_table` and warns when `transl_table` is missing.
 
