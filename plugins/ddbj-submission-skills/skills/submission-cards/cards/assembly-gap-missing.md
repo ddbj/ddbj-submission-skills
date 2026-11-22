@@ -6,8 +6,8 @@ triggers:
   pattern: mss_builder / gff2mss warn ">= 100 N ... no ASSEMBLY_GAP"; check.assembly_gap lists MISSING runs
 decision: submitter
 fix:
-  tool: python -m ddbj_submission_tools.nuc.fix.assembly_gap
-  op: add assembly_gap for the runs of N that have none
+  tool: script
+  op: nuc.fix.assembly_gap
 visibility: public
 authors: [nigyta]
 updated: 2026-11-22

@@ -26,7 +26,7 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 REQUIRED = ("id", "title", "triggers", "decision", "visibility", "authors", "updated")
 OPTIONAL = ("fix", "spec_refs", "extends", "spec_proposal")
 DECISIONS = {"auto", "submitter", "curator", "ignore"}
-TOOLS = {"ann_fix", "gff_repair", "regenerate", "edit"}
+TOOLS = {"ann_fix", "gff_repair", "regenerate", "edit", "script"}   # script: op = a python -m module of ddbj-submission-tools (nuc.fix.<name>)
 VISIBILITY = {"public": {"public"}, "private": {"internal", "public-candidate"}}
 PRIVATE_ONLY = ("spec_refs", "extends", "spec_proposal")
 
