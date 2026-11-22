@@ -51,6 +51,10 @@ for ep in distribution("ddbj-submission-tools").entry_points:
     if ep.group == "console_scripts":
         os.symlink(os.path.join("..", "current", "bin", ep.name), os.path.join(sys.argv[1], ep.name))
 PY
+  # For `ddbj-tools-python -m ddbj_submission_tools...`. A wrapper, not a symlink: python started through a
+  # symlink in bin/ does not find the venv. -s: user site-packages must not shadow the package.
+  printf '#!/bin/sh\nexec "%s/current/bin/python" -s "$@"\n' "$DATA" > "$DATA/bin/ddbj-tools-python"
+  chmod +x "$DATA/bin/ddbj-tools-python"
   ln -sfn "venv-$want" "$DATA/current"
   for old in "$DATA"/venv-*; do
     [ "$old" = "$venv" ] || rm -rf "$old"

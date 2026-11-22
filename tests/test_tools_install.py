@@ -60,6 +60,10 @@ class Install(unittest.TestCase):
         self.assertEqual(self.tool("ddbj-auth"), "fake 0.0.1")
         self.assertEqual(self.tool("ann_fix"), "fake 0.0.1")
         self.assertFalse((self.data / "bin" / "python3").exists())   # only the package's commands
+        # ddbj-tools-python runs the venv's python, so the package's modules import
+        r = subprocess.run([str(self.data / "bin" / "ddbj-tools-python"), "-c", "import fake_tools; fake_tools.main()"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.stdout.strip(), "fake 0.0.1", r.stderr)
         self.assertIn(f'export PATH="{self.data}/bin:$PATH"', self.env_file.read_text())
 
     def test_second_run_does_nothing_but_still_exports(self):
@@ -78,6 +82,9 @@ class Install(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(self.tool("ddbj-auth"), "fake 0.0.2")
         self.assertFalse(old.exists())
+        r = subprocess.run([str(self.data / "bin" / "ddbj-tools-python"), "-c", "import fake_tools; fake_tools.main()"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.stdout.strip(), "fake 0.0.2", r.stderr)
 
     def test_failed_install_keeps_the_previous_version(self):
         self.run_install("0.0.1")
