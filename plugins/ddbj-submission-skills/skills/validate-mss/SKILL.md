@@ -51,6 +51,20 @@ ddbj-validator ddbj submission -o validation -n -f -j 1 --json </dev/null
 
 For each finding, look its code up in the `submission-cards` skill first; when a card exists, follow its decision.
 
+## Checks the validator does not make
+
+ddbj-submission-tools 0.3.0 or later has single-purpose scripts. Run them with `python -m ddbj_submission_tools.nuc.check.<name>` (with the plugin: `ddbj-tools-python -m ...`; `--help` for the arguments):
+
+| Script | Use when |
+|---|---|
+| `check.assembly_gap ANN FASTA` | The FASTA has runs of N (AXS5290, or a genome assembly). Shows the gap lengths and suggests `estimated_length`; see the card `assembly-gap-missing` |
+| `check.mat_peptide` | The `.ann` has mat_peptide features |
+| `check.short_complete_cds` | Short complete CDS may be fragments |
+| `check.strain --coll-dump coll_dump.txt` | A strain starts with a culture collection code (NCBI `pub/taxonomy/coll_dump.txt`) |
+| `check.rrna` / `check.trna` | rRNA / tRNA names |
+
+They report; they change nothing. Fixes that need the submitter's decision follow the cards.
+
 ## Report to the submitter
 
 1. **Errors** (must be fixed before submission), each with the code, the line, and which input file to change (common JSON, GFF, TOML, FASTA). When the files were made with a tool and its inputs are available, fix the inputs and regenerate. Edit the `.ann` itself only when there are no such inputs, and only with the submitter's agreement.

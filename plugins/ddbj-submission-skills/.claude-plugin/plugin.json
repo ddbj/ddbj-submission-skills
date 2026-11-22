@@ -1,6 +1,6 @@
 {
   "name": "ddbj-submission-skills",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Prepare DDBJ MSS submission files (.ann + FASTA) from your data and check them with ddbj-validator, using public information only",
   "author": {
     "name": "Bioinformation and DDBJ Center"

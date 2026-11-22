@@ -85,6 +85,11 @@ class TestCheck(Base):
         self.s.edit("fake-auto-misc", "tool: ann_fix\n  op: misc", "tool: gff_repair\n  op: add-inference")
         self.assertEqual(self.errors(), [])
 
+    def test_script_tool_accepted_for_submitter_cards(self):
+        self.s.edit("fake-submitter", "decision: submitter\n",
+                    "decision: submitter\nfix:\n  tool: script\n  op: nuc.fix.assembly_gap\n")
+        self.assertEqual(self.errors(), [])
+
     def test_ann_fix_collapse_repeats_accepted(self):
         self.s.edit("fake-auto-misc", "op: misc", "op: collapse-repeats")
         self.assertEqual(self.errors(), [])

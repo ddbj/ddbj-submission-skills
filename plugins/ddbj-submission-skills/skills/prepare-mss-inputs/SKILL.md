@@ -11,7 +11,7 @@ Interview the submitter, pick the tool, write its input files from the tool's ow
 
 ## Prerequisites
 
-- `ddbj-submission-tools` 0.1.3 or later. Check with `mss_builder --help` (pip install) or run the commands in `ghcr.io/ddbj/ddbj-submission-tools:<version>`. Install: the `ddbj-submission-tools` plugin of this marketplace (Claude Code), or `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.1.8"`.
+- `ddbj-submission-tools` 0.1.3 or later. Check with `mss_builder --help` (pip install) or run the commands in `ghcr.io/ddbj/ddbj-submission-tools:<version>`. Install: the `ddbj-submission-tools` plugin of this marketplace (Claude Code), or `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.3.0"`.
 - README: https://github.com/ddbj/ddbj-submission-tools (sections "Common JSON File" incl. DATE, SOURCE and ASSEMBLY_GAP, "Sequence Role File", "Submission Categories", and one section per tool; the same content is in Japanese first). Examples: the repository's `examples/<tool>/` directory.
 
 ## 1. Pick the tool
