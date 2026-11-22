@@ -26,9 +26,9 @@ DDBJ に塩基配列を登録するためのファイル（MSS 形式の `.ann` 
 ## 必要なツール
 
 - [ddbj-submission-tools](https://github.com/ddbj/ddbj-submission-tools) 0.1.5 以上。次のどれかで入れます
-  - **Claude Code のプラグイン**（おすすめ）：`/plugin install ddbj-submission-tools@ddbj-submission-skills`。セッションの開始時に、決まった版（今は v0.3.0）をプラグインのデータの場所に入れ、コマンド（`gff2mss`、`ann_fix`、`ddbj-auth` など）を使えるようにします。最初の 1 回は 30 秒ほどかかります。Python 3.11 以上と `bash` が必要です（Linux、macOS）。claude.ai や Cowork では動きません
-  - pip：`pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.3.0"`（Python 3.11 以上）
-  - コンテナ：`ghcr.io/ddbj/ddbj-submission-tools:0.3.0`
+  - **Claude Code のプラグイン**（おすすめ）：`/plugin install ddbj-submission-tools@ddbj-submission-skills`。セッションの開始時に、決まった版（今は v0.4.0）をプラグインのデータの場所に入れ、コマンド（`gff2mss`、`ann_fix`、`ddbj-auth` など）を使えるようにします。最初の 1 回は 30 秒ほどかかります。Python 3.11 以上と `bash` が必要です（Linux、macOS）。claude.ai や Cowork では動きません
+  - pip：`pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.4.0"`（Python 3.11 以上）
+  - コンテナ：`ghcr.io/ddbj/ddbj-submission-tools:0.4.0`
 - [ddbj-validator](https://github.com/ddbj/ddbj-validator)（`validate-mss` で使う）
   - コンテナ：`ghcr.io/ddbj/ddbj-validator`、または pip（リポジトリの README を参照）
 
@@ -81,9 +81,9 @@ The skills follow the Agent Skills format, so other agents can load the director
 ### Required tools
 
 - [ddbj-submission-tools](https://github.com/ddbj/ddbj-submission-tools) 0.1.5 or later, in one of these ways
-  - **Claude Code plugin** (recommended): `/plugin install ddbj-submission-tools@ddbj-submission-skills`. At session start it installs a pinned version (now v0.3.0) into the plugin's data directory and puts its commands (`gff2mss`, `ann_fix`, `ddbj-auth`, ...) on PATH. The first time takes about 30 seconds. Needs Python 3.11+ and `bash` (Linux, macOS). Does not run in claude.ai or Cowork
-  - pip: `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.3.0"` (Python 3.11+)
-  - container: `ghcr.io/ddbj/ddbj-submission-tools:0.3.0`
+  - **Claude Code plugin** (recommended): `/plugin install ddbj-submission-tools@ddbj-submission-skills`. At session start it installs a pinned version (now v0.4.0) into the plugin's data directory and puts its commands (`gff2mss`, `ann_fix`, `ddbj-auth`, ...) on PATH. The first time takes about 30 seconds. Needs Python 3.11+ and `bash` (Linux, macOS). Does not run in claude.ai or Cowork
+  - pip: `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.4.0"` (Python 3.11+)
+  - container: `ghcr.io/ddbj/ddbj-submission-tools:0.4.0`
 - [ddbj-validator](https://github.com/ddbj/ddbj-validator) (used by `validate-mss`)
   - container: `ghcr.io/ddbj/ddbj-validator`, or pip (see its README)
 
