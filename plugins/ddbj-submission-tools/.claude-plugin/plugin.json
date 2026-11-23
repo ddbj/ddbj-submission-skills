@@ -1,6 +1,6 @@
 {
   "name": "ddbj-submission-tools",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Installs ddbj-submission-tools (gff2mss, ann_fix, ddbj-auth, ...) into the plugin's data directory and puts its commands on PATH, at a pinned version",
   "author": {
     "name": "Bioinformation and DDBJ Center"
