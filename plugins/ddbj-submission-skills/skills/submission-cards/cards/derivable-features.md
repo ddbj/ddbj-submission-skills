@@ -29,6 +29,7 @@ Ask the submitter first: "These N exon/intron/UTR features can be derived from t
 
 - **The `.ann` was made from a GFF** (gff2mss): drop the features from the GFF (or the conversion settings) and convert again.
 - **Otherwise**: `python -m ddbj_submission_tools.nuc.fix.derivable_features NAME.ann --outdir fixed` (`--keys exon,intron` to drop only some kinds). Other lines stay as they are. Validate again.
+- **The submitter wants none of these features**, including the `keep` rows (e.g. introns next to misc_RNA instead of mRNA, UTRs that do not match the mRNA): add `--all`. It drops every exon, intron and UTR of the entry, derivable or not; organelle and virus entries are still skipped. Show the `keep` rows to the submitter before using it.
 
 ## Example
 
