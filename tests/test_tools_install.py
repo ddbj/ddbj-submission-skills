@@ -21,7 +21,7 @@ def make_wheel(dir: Path, version: str) -> Path:
         "fake_tools.py": f"def main():\n    print('fake {version}')\n",
         f"{dist}/METADATA": f"Metadata-Version: 2.1\nName: ddbj-submission-tools\nVersion: {version}\n",
         f"{dist}/WHEEL": "Wheel-Version: 1.0\nGenerator: test\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
-        f"{dist}/entry_points.txt": "[console_scripts]\nddbj-auth = fake_tools:main\nann_fix = fake_tools:main\n",
+        f"{dist}/entry_points.txt": "[console_scripts]\ngff2mss = fake_tools:main\nann_fix = fake_tools:main\n",
     }
     files[f"{dist}/RECORD"] = "".join(f"{p},,\n" for p in [*files, f"{dist}/RECORD"])
     path = dir / name
@@ -57,7 +57,7 @@ class Install(unittest.TestCase):
         r = self.run_install("0.0.1")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("installed", r.stdout)
-        self.assertEqual(self.tool("ddbj-auth"), "fake 0.0.1")
+        self.assertEqual(self.tool("gff2mss"), "fake 0.0.1")
         self.assertEqual(self.tool("ann_fix"), "fake 0.0.1")
         self.assertFalse((self.data / "bin" / "python3").exists())   # only the package's commands
         # ddbj-tools-python runs the venv's python, so the package's modules import
@@ -80,7 +80,7 @@ class Install(unittest.TestCase):
         old = (self.data / "current").resolve()
         r = self.run_install("0.0.2")
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(self.tool("ddbj-auth"), "fake 0.0.2")
+        self.assertEqual(self.tool("gff2mss"), "fake 0.0.2")
         self.assertFalse(old.exists())
         r = subprocess.run([str(self.data / "bin" / "ddbj-tools-python"), "-c", "import fake_tools; fake_tools.main()"],
                            capture_output=True, text=True)
@@ -91,7 +91,7 @@ class Install(unittest.TestCase):
         r = self.run_install("0.0.2", spec="/nonexistent/package.whl")
         self.assertEqual(r.returncode, 0)
         self.assertIn("install.log", r.stdout)
-        self.assertEqual(self.tool("ddbj-auth"), "fake 0.0.1")
+        self.assertEqual(self.tool("gff2mss"), "fake 0.0.1")
         self.assertIn(f"{self.data}/bin", self.env_file.read_text())
         self.assertEqual([p.name for p in self.data.glob("venv-*")], ["venv-v0.0.1"])
 

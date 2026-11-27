@@ -14,7 +14,7 @@
     },
     {
       "name": "ddbj-submission-tools",
-      "description": "Installs ddbj-submission-tools at a pinned version at session start and puts its commands (gff2mss, ann_fix, ddbj-auth, ...) on PATH (Claude Code only; Python 3.11+)",
+      "description": "Installs ddbj-submission-tools at a pinned version at session start and puts its commands (gff2mss, ann_fix, ...) on PATH (Claude Code only; Python 3.11+)",
       "source": "./plugins/ddbj-submission-tools",
       "category": "science"
     }
