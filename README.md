@@ -14,6 +14,17 @@ DDBJ に塩基配列を登録するためのファイル（MSS 形式の `.ann` 
 | `mark-partial-ends` | 開始/終止コドンのない CDS の端と、CDS と同じ位置で終わる（UTR のない）mRNA の端を partial にする |
 | `submission-cards` | DDBJ のキュレーターがまとめた「カード」（指摘ごとの確かめ方と直し方）を、validator の指摘やファイルの問題から引く |
 
+## 使う流れ
+
+[ddbj-validator](https://github.com/ddbj/ddbj-validator)（DDBJ が登録ファイルの検証に使っているツール）で検証し、指摘を直すことが前提です。
+
+1. 登録ファイルを作る（`prepare-mss-inputs`、`gff-to-mss`）
+2. ddbj-validator で検証する（`validate-mss`）
+3. 指摘を直す。直し方はカードを引き（`submission-cards`）、機械的に直せるものは ddbj-submission-tools の `ann_fix` や修正スクリプト（`mark-partial-ends` など）で直す。登録者が決めることは、エージェントが確認を求める
+4. ERROR がなくなるまで 2〜3 を繰り返す。WARNING は意味を確かめ、直すか、そのままでよい理由をはっきりさせる
+
+ddbj-validator は別に入れる必要があります（下の「必要なツール」）。
+
 ## インストール（Claude Code）
 
 ```
@@ -55,7 +66,7 @@ git clone https://github.com/ddbj/ddbj-submission-skills.git
   - **Claude Code のプラグイン**（おすすめ）：`/plugin install ddbj-submission-tools@ddbj-submission-skills`。セッションの開始時に、決まった版（今は v0.8.0）をプラグインのデータの場所に入れ、コマンド（`gff2mss`、`ann_fix` など）を使えるようにします。最初の 1 回は 30 秒ほどかかります。Python 3.11 以上と `bash` が必要です（Linux、macOS）。claude.ai や Cowork では動きません
   - pip：`pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.8.0"`（Python 3.11 以上）
   - コンテナ：`ghcr.io/ddbj/ddbj-submission-tools:<version>`
-- [ddbj-validator](https://github.com/ddbj/ddbj-validator)（`validate-mss` で使う）
+- [ddbj-validator](https://github.com/ddbj/ddbj-validator)（必須。`validate-mss` で使う）
   - コンテナ：`ghcr.io/ddbj/ddbj-validator`、または pip（リポジトリの README を参照）
 
 ## カード
@@ -94,6 +105,17 @@ Skills for preparing and checking DDBJ nucleotide sequence submission files (MSS
 | `validate-mss` | Runs ddbj-validator on `.ann` + FASTA, reads the reports, and summarizes what to do next |
 | `mark-partial-ends` | Marks CDS ends without a start/stop codon and mRNA ends at a CDS end (no UTR) as partial |
 | `submission-cards` | Looks up "cards" written by DDBJ curators — how to check and fix a validator finding or a file problem |
+
+### How it is used
+
+The skills assume that the files are checked with [ddbj-validator](https://github.com/ddbj/ddbj-validator) (the tool DDBJ uses to validate submission files) and that its findings are fixed.
+
+1. Make the submission files (`prepare-mss-inputs`, `gff-to-mss`)
+2. Validate them with ddbj-validator (`validate-mss`)
+3. Fix the findings: look up the card (`submission-cards`); fix mechanical ones with `ann_fix` or the fix scripts of ddbj-submission-tools (e.g. `mark-partial-ends`). The agent asks before anything the submitter has to decide
+4. Repeat 2-3 until no ERROR remains. For each WARNING, check what it means and either fix it or be clear why it can stay
+
+ddbj-validator has to be installed separately ("Required tools").
 
 ### Install (Claude Code)
 
@@ -136,7 +158,7 @@ git clone https://github.com/ddbj/ddbj-submission-skills.git
   - **Claude Code plugin** (recommended): `/plugin install ddbj-submission-tools@ddbj-submission-skills`. At session start it installs a pinned version (now v0.8.0) into the plugin's data directory and puts its commands (`gff2mss`, `ann_fix`, ...) on PATH. The first time takes about 30 seconds. Needs Python 3.11+ and `bash` (Linux, macOS). Does not run in claude.ai or Cowork
   - pip: `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.8.0"` (Python 3.11+)
   - container: `ghcr.io/ddbj/ddbj-submission-tools:<version>`
-- [ddbj-validator](https://github.com/ddbj/ddbj-validator) (used by `validate-mss`)
+- [ddbj-validator](https://github.com/ddbj/ddbj-validator) (required; used by `validate-mss`)
   - container: `ghcr.io/ddbj/ddbj-validator`, or pip (see its README)
 
 ### Cards
