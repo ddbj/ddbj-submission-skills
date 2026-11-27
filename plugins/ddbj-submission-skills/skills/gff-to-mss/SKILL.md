@@ -9,7 +9,7 @@ Make the GFF canonical, check it, repair what is safe, convert with `gff2mss`, t
 
 ## Prerequisites
 
-- `ddbj-submission-tools` 0.1.3 or later (`gff2mss --help` works). Install: the `ddbj-submission-tools` plugin of this marketplace (Claude Code; installs a pinned version at session start), `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.7.0"`, or `ghcr.io/ddbj/ddbj-submission-tools:<version>`.
+- `ddbj-submission-tools` 0.1.3 or later (`gff2mss --help` works). Install: the `ddbj-submission-tools` plugin of this marketplace (Claude Code; installs a pinned version at session start), `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.8.0"`, or `ghcr.io/ddbj/ddbj-submission-tools:<version>`.
 - Metadata files from the `prepare-mss-inputs` skill: the common JSON and, for chromosomes/organelles/plasmids, a sequence role file. Metadata is handled exactly as in `mss_builder`.
 - A gff2mss config (`--mss-config` TOML): `[locus_tag] prefix` (the BioProject's locus_tag prefix) is required; `[cds] transl_table`, `[product]`, `[transcript]` are optional. See the README section "gff2mss Usage" (https://github.com/ddbj/ddbj-submission-tools) and `examples/gff2mss/mss.toml`. Do not put organism, source or gap settings in the TOML — they belong in the common JSON.
 
