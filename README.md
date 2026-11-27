@@ -22,7 +22,32 @@ DDBJ に塩基配列を登録するためのファイル（MSS 形式の `.ann` 
 /plugin install ddbj-submission-tools@ddbj-submission-skills    # ツールも入れる場合（下の「必要なツール」）
 ```
 
-スキルは Agent Skills の形式なので、ほかのエージェントでも `plugins/ddbj-submission-skills/skills/` の各ディレクトリを読み込ませて使えます。
+### clone して入れる
+
+リポジトリを clone しておけば、手元のディレクトリからも入れられます。
+
+```bash
+git clone https://github.com/ddbj/ddbj-submission-skills.git
+```
+
+- **Claude Code のプラグインとして**：marketplace に手元のパスを指定します。更新は `git pull` のあと `/plugin marketplace update ddbj-submission-skills`。
+
+  ```
+  /plugin marketplace add ./ddbj-submission-skills
+  /plugin install ddbj-submission-skills@ddbj-submission-skills
+  /plugin install ddbj-submission-tools@ddbj-submission-skills
+  ```
+
+- **Claude Code のスキルとして直接**：各スキルを `~/.claude/skills/`（そのプロジェクトだけなら `.claude/skills/`）にリンクします。同じ名前のスキルがすでにあれば `ln` が止まるので、確かめてから置き換えてください。更新は `git pull` だけです。ツールは下の「必要なツール」の pip かコンテナで入れます。
+
+  ```bash
+  mkdir -p ~/.claude/skills
+  for d in "$PWD"/ddbj-submission-skills/plugins/ddbj-submission-skills/skills/*/; do
+    ln -s "${d%/}" ~/.claude/skills/
+  done
+  ```
+
+- **ほかのエージェント（Codex など）**：スキルは Agent Skills の形式です。エージェントに「`ddbj-submission-skills/plugins/ddbj-submission-skills/skills/` から作業に合うスキルの `SKILL.md` を読み、その手順に従って」と指示します。毎回指示しないで済むように、同じ文を作業ディレクトリの `AGENTS.md` に書いておくこともできます。ツールは pip かコンテナで入れます。
 
 ## 必要なツール
 
@@ -78,7 +103,32 @@ Skills for preparing and checking DDBJ nucleotide sequence submission files (MSS
 /plugin install ddbj-submission-tools@ddbj-submission-skills    # also the tools (see "Required tools")
 ```
 
-The skills follow the Agent Skills format, so other agents can load the directories under `plugins/ddbj-submission-skills/skills/`.
+#### Install from a clone
+
+With the repository cloned, you can install from the local directory.
+
+```bash
+git clone https://github.com/ddbj/ddbj-submission-skills.git
+```
+
+- **As a Claude Code plugin**: give the local path to the marketplace. To update, `git pull`, then `/plugin marketplace update ddbj-submission-skills`.
+
+  ```
+  /plugin marketplace add ./ddbj-submission-skills
+  /plugin install ddbj-submission-skills@ddbj-submission-skills
+  /plugin install ddbj-submission-tools@ddbj-submission-skills
+  ```
+
+- **As Claude Code skills directly**: link each skill into `~/.claude/skills/` (or `.claude/skills/` for one project). `ln` stops if a skill of the same name exists; check it before replacing. To update, `git pull`. Install the tools with pip or the container ("Required tools").
+
+  ```bash
+  mkdir -p ~/.claude/skills
+  for d in "$PWD"/ddbj-submission-skills/plugins/ddbj-submission-skills/skills/*/; do
+    ln -s "${d%/}" ~/.claude/skills/
+  done
+  ```
+
+- **Other agents (Codex and others)**: the skills follow the Agent Skills format. Tell the agent: "Read the `SKILL.md` of the skill that fits the task under `ddbj-submission-skills/plugins/ddbj-submission-skills/skills/` and follow it." You can put the same sentence in `AGENTS.md` of your working directory. Install the tools with pip or the container.
 
 ### Required tools
 
