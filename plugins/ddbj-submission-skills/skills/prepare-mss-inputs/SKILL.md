@@ -1,6 +1,6 @@
 ---
 name: prepare-mss-inputs
-description: Use when someone wants to submit a genome, draft assembly (WGS), MAG, organelle, plasmid or transcriptome (TSA) to DDBJ and needs MSS submission files (.ann + FASTA), or asks which metadata DDBJ needs, how to write the common JSON, sequence role file, batch sample TSV or gff2mss config for ddbj-submission-tools (mss_builder, gff2mss, egapx2mss, tsa2mss, batch_wgs_builder).
+description: Use when someone wants to submit a genome, draft assembly (WGS), MAG, organelle, plasmid or transcriptome (TSA) to DDBJ and needs MSS submission files (.ann + FASTA), or asks which metadata DDBJ needs, how to write the common JSON, sequence role file, batch sample TSV or gff2mss config for ddbj-submission-tools (mss_builder, gff2mss, egapx2mss, tsa2mss, batch_wgs_builder, batch_replicon_builder).
 ---
 
 # Prepare inputs for DDBJ MSS submission tools
@@ -11,7 +11,7 @@ Interview the submitter, pick the tool, write its input files from the tool's ow
 
 ## Prerequisites
 
-- `ddbj-submission-tools` 0.1.3 or later. Check with `mss_builder --help` (pip install) or run the commands in `ghcr.io/ddbj/ddbj-submission-tools:<version>`. Install: the `ddbj-submission-tools` plugin of this marketplace (Claude Code), or `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.8.0"`.
+- `ddbj-submission-tools` 0.1.3 or later. Check with `mss_builder --help` (pip install) or run the commands in `ghcr.io/ddbj/ddbj-submission-tools:<version>`. Install: the `ddbj-submission-tools` plugin of this marketplace (Claude Code), or `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.9.0"`.
 - README: https://github.com/ddbj/ddbj-submission-tools (sections "Common JSON File" incl. DATE, SOURCE and ASSEMBLY_GAP, "Sequence Role File", "Submission Categories", and one section per tool; the same content is in Japanese first). Examples: the repository's `examples/<tool>/` directory.
 
 ## 1. Pick the tool
@@ -23,6 +23,7 @@ Interview the submitter, pick the tool, write its input files from the tool's ow
 | NCBI EGAPx output (`.asn`) | `egapx2mss` | `examples/egapx2mss/` |
 | Transcript assemblies | `tsa2mss` | `examples/tsa2mss/` |
 | Many genomes (e.g. MAGs) at once | `batch_wgs_builder` | `examples/batch_wgs_builder/` |
+| Organelle, plasmid, virus or phage sequences (one sequence per sample, complete or partial) of many samples, no annotation | `batch_replicon_builder` (0.9.0 or later) | `examples/batch_replicon_builder/` |
 
 ## 2. Ask — do not guess
 

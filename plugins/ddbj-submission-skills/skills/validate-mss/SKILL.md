@@ -47,7 +47,7 @@ ddbj-validator ddbj submission -o validation -n -f -j 1 --json </dev/null
 - `validation/fixed/`: the auto-fixed files. The reports describe the **input**, not `fixed/`. If `diff` shows real changes (not only lower-case sequence), run the validator again on `fixed/` and report that result too.
 - `validation/aa/`: CDS translations; useful to check frames and stops.
 
-`ann_fix --ann submission/NAME.ann --report validation/reports/validation_report.json --detect --json` (ddbj-submission-tools 0.1.4 or later; in the container: `podman run --rm -v "$PWD:/data:Z" -w /data ghcr.io/ddbj/ddbj-submission-tools:0.1.4 ann_fix ...`) groups the findings by code with the affected features. `default=none` means ann_fix has no operation for that code. Its suggested default operation per code is only a suggestion (and may be written in Japanese): check it against the actual features before repeating it, and translate it for the submitter.
+`ann_fix --ann submission/NAME.ann --report validation/reports/validation_report.json --detect --json` (ddbj-submission-tools 0.1.4 or later; in the container: `podman run --rm -v "$PWD:/data:Z" -w /data ghcr.io/ddbj/ddbj-submission-tools:0.1.4 ann_fix ...`) groups the findings by code with the affected features. `default=none` means ann_fix has no operation for that code. Its suggested default operation per code is only a suggestion: check it against the actual features before repeating it.
 
 For each finding, look its code up in the `submission-cards` skill first; when a card exists, follow its decision.
 
