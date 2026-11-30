@@ -64,7 +64,7 @@ git clone https://github.com/ddbj/ddbj-submission-skills.git
 
 - [ddbj-submission-tools](https://github.com/ddbj/ddbj-submission-tools) 0.1.5 以上。次のどれかで入れます
   - **Claude Code のプラグイン**（おすすめ）：`/plugin install ddbj-submission-tools@ddbj-submission-skills`。セッションの開始時に、決まった版（今は v0.8.0）をプラグインのデータの場所に入れ、コマンド（`gff2mss`、`ann_fix` など）を使えるようにします。最初の 1 回は 30 秒ほどかかります。Python 3.11 以上と `bash` が必要です（Linux、macOS）。claude.ai や Cowork では動きません
-  - pip：`pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.9.0"`（Python 3.11 以上）
+  - pip：`pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.9.1"`（Python 3.11 以上）
   - コンテナ：`ghcr.io/ddbj/ddbj-submission-tools:<version>`
 - [ddbj-validator](https://github.com/ddbj/ddbj-validator)（必須。`validate-mss` で使う）
   - コンテナ：`ghcr.io/ddbj/ddbj-validator`、または pip（リポジトリの README を参照）
@@ -156,7 +156,7 @@ git clone https://github.com/ddbj/ddbj-submission-skills.git
 
 - [ddbj-submission-tools](https://github.com/ddbj/ddbj-submission-tools) 0.1.5 or later, in one of these ways
   - **Claude Code plugin** (recommended): `/plugin install ddbj-submission-tools@ddbj-submission-skills`. At session start it installs a pinned version (now v0.8.0) into the plugin's data directory and puts its commands (`gff2mss`, `ann_fix`, ...) on PATH. The first time takes about 30 seconds. Needs Python 3.11+ and `bash` (Linux, macOS). Does not run in claude.ai or Cowork
-  - pip: `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.9.0"` (Python 3.11+)
+  - pip: `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.9.1"` (Python 3.11+)
   - container: `ghcr.io/ddbj/ddbj-submission-tools:<version>`
 - [ddbj-validator](https://github.com/ddbj/ddbj-validator) (required; used by `validate-mss`)
   - container: `ghcr.io/ddbj/ddbj-validator`, or pip (see its README)
