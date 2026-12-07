@@ -16,6 +16,24 @@ ddbj-validator (https://github.com/ddbj/ddbj-validator), either:
 
 Use only an installation the submitter has. Do not look for site-specific installs.
 
+## Check the file format first
+
+The validator quietly "cleans up" BOM, CRLF line endings, quotes around values and surrounding spaces (ANN0180), and it cannot read some bad bytes. Look at the files before the validator does, so that the file you checked is the file that is registered. With ddbj-submission-tools (the version that has `check.file_format`):
+
+```bash
+ddbj-tools-python -m ddbj_submission_tools.nuc.check.file_format NAME.ann NAME.fasta     # report
+ddbj-tools-python -m ddbj_submission_tools.nuc.fix.file_format NAME.ann NAME.fasta --outdir fixed/   # repair copies
+```
+
+| Found | Meaning | `fix.file_format` |
+|---|---|---|
+| BOM, CRLF / CR | invisible bytes; LF is expected | repairs |
+| value in `"..."`, spaces around a value | MSS values are written without quotes | repairs |
+| UTF-16, bytes that are not UTF-8, non-ASCII characters | DDBJ flat files are 7-bit ASCII | reports only: ask the submitter which characters were meant |
+| a single stray `"` | may be part of the value | reports only |
+
+`fix.file_format` takes `--dry-run`, `--outdir DIR` or `--in-place` (keeps `NAME.ann.orig`). It changes only those bytes, never a value otherwise. Run it on a copy of what the submitter sent, tell the submitter what it changed, and use the repaired copy for the steps below.
+
 ## Run
 
 The input directory holds `.ann` + FASTA pairs with the same base name (`NAME.ann`, `NAME.fasta` or `NAME.fa`).
@@ -62,6 +80,7 @@ ddbj-submission-tools 0.3.0 or later has single-purpose scripts. Run them with `
 | `check.short_complete_cds` | Short complete CDS may be fragments |
 | `check.strain --coll-dump coll_dump.txt` | A strain starts with a culture collection code (NCBI `pub/taxonomy/coll_dump.txt`) |
 | `check.rrna` / `check.trna` | rRNA / tRNA names |
+| `check.file_format` | Encoding, line endings, quotes and spaces (see above) |
 
 They report; they change nothing. Fixes that need the submitter's decision follow the cards.
 
