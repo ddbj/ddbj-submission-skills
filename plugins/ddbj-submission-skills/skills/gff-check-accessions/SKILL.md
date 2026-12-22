@@ -9,7 +9,7 @@ description: Use when a GFF3 for a DDBJ submission may carry another database's 
 
 ## Prerequisites
 
-`ddbj-submission-tools` with `gff_check_accessions` (`gff_check_accessions --help` works).
+`ddbj-submission-tools` 0.10.0 or later (`gff_check_accessions --help` works).
 
 ## Procedure
 

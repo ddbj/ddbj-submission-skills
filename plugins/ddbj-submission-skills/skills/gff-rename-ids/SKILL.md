@@ -17,7 +17,7 @@ Only `ID`, `Parent` and `Derives_from` change. The structure, row content and ot
 
 ## Prerequisites
 
-`ddbj-submission-tools` with `gff_rename_ids` (`gff_rename_ids --help` works).
+`ddbj-submission-tools` 0.10.0 or later (`gff_rename_ids --help` works).
 
 ## Procedure
 
