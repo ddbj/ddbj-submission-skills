@@ -16,6 +16,7 @@ Make the GFF canonical, check it, repair what is safe, convert with `gff2mss`, t
 ## Procedure
 
 0. **Copy** the GFF and FASTA into a work directory. Check that the GFF seqids equal the FASTA sequence names (`grep '^>'` vs column 1). FASTA names become the MSS entry names; if they should be renamed, rename both files consistently now and tell the submitter.
+   - **Several GFF files** (gene predictor + tRNAscan-SE + barrnap, ...) or **IDs from another database** (`gff_check_accessions IN.gff3` exits 1): after step 1, merge and rename them with the `gff-rename-ids` skill and continue with `merged.gff3`. Never `cat` GFF files together.
 1. **Raw gene-predictor output only:** `gff_from_tool <tool> IN.gff --out std.gff3 --report tool.txt`. Run `gff_from_tool` with no arguments to list the tools. Skip for files that already are gene → mRNA → CDS/exon GFF3.
 2. **Normalize:** `gff_normalize --gff IN.gff3 --fasta GENOME.fa --taxid <NCBI taxid of the organism> --out norm.gff3 --report normalize.txt`. Look up the taxid of the organism in the common JSON (NCBI Taxonomy); without it `gff_validate` stops with `missing-species-taxid`. Read the report.
 3. **Check:** `gff_validate --gff norm.gff3`. Any `ERROR` line stops the procedure: fix the cause (usually in the input) and repeat from step 2. Warnings may remain; mention them. A `region` (sequence-region) feature flagged as not an INSDC type is expected: source information comes from the common JSON.

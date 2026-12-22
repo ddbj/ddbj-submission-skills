@@ -10,6 +10,8 @@ DDBJ に塩基配列を登録するためのファイル（MSS 形式の `.ann` 
 |---|---|
 | `prepare-mss-inputs` | 登録の種類と手元のデータを聞いて使うツールを決め、入力ファイル（common JSON、sequence role ファイル、gff2mss の設定など）を一緒に作る |
 | `gff-to-mss` | 遺伝子予測ツールの GFF/GTF を正準 GFF3 に整え、MSS の `.ann` と FASTA に変換する |
+| `gff-rename-ids` | 複数のツールの GFF3 をまとめ、ID を `chr1_gene12-mRNA2-exon3` の形に付け直す（新旧 ID の対応表つき） |
+| `gff-check-accessions` | GFF3 の ID・Name・Dbxref に他のデータベース（RefSeq、Ensembl など）のアクセッションがないか調べる |
 | `validate-mss` | `.ann` と FASTA を ddbj-validator で検証し、結果を読んで次にすることをまとめる |
 | `mark-partial-ends` | 開始/終止コドンのない CDS の端と、CDS と同じ位置で終わる（UTR のない）mRNA の端を partial にする |
 | `submission-cards` | DDBJ のキュレーターがまとめた「カード」（指摘ごとの確かめ方と直し方）を、validator の指摘やファイルの問題から引く |
@@ -102,6 +104,8 @@ Skills for preparing and checking DDBJ nucleotide sequence submission files (MSS
 |---|---|
 | `prepare-mss-inputs` | Asks what you are submitting and what data you have, picks the tool, and writes its input files with you (common JSON, sequence role file, gff2mss config, ...) |
 | `gff-to-mss` | Turns a gene predictor's GFF/GTF into canonical GFF3 and converts it to MSS `.ann` + FASTA |
+| `gff-rename-ids` | Merges GFF3 files from several tools and renames IDs to `chr1_gene12-mRNA2-exon3` (with an old -> new ID table) |
+| `gff-check-accessions` | Finds other databases' accessions (RefSeq, Ensembl, ...) in GFF3 ID, Name and Dbxref |
 | `validate-mss` | Runs ddbj-validator on `.ann` + FASTA, reads the reports, and summarizes what to do next |
 | `mark-partial-ends` | Marks CDS ends without a start/stop codon and mRNA ends at a CDS end (no UTR) as partial |
 | `submission-cards` | Looks up "cards" written by DDBJ curators — how to check and fix a validator finding or a file problem |
