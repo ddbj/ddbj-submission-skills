@@ -10,6 +10,8 @@ DDBJ に塩基配列を登録するためのファイル（MSS 形式の `.ann` 
 |---|---|
 | `prepare-mss-inputs` | 登録の種類と手元のデータを聞いて使うツールを決め、入力ファイル（common JSON、sequence role ファイル、gff2mss の設定など）を一緒に作る |
 | `gff-to-mss` | 遺伝子予測ツールの GFF/GTF を正準 GFF3 に整え、MSS の `.ann` と FASTA に変換する |
+| `gff-rename-ids` | 複数のツールの GFF3 をまとめ、ID を `chr1_gene12-mRNA2-exon3` の形に付け直す（新旧 ID の対応表つき） |
+| `gff-check-accessions` | GFF3 の ID・Name・Dbxref に他のデータベース（RefSeq、Ensembl など）のアクセッションがないか調べる |
 | `validate-mss` | `.ann` と FASTA を ddbj-validator で検証し、結果を読んで次にすることをまとめる |
 | `mark-partial-ends` | 開始/終止コドンのない CDS の端と、CDS と同じ位置で終わる（UTR のない）mRNA の端を partial にする |
 | `submission-cards` | DDBJ のキュレーターがまとめた「カード」（指摘ごとの確かめ方と直し方）を、validator の指摘やファイルの問題から引く |
@@ -64,7 +66,7 @@ git clone https://github.com/ddbj/ddbj-submission-skills.git
 
 - [ddbj-submission-tools](https://github.com/ddbj/ddbj-submission-tools) 0.1.5 以上。次のどれかで入れます
   - **Claude Code のプラグイン**（おすすめ）：`/plugin install ddbj-submission-tools@ddbj-submission-skills`。セッションの開始時に、決まった版（今は v0.8.0）をプラグインのデータの場所に入れ、コマンド（`gff2mss`、`ann_fix` など）を使えるようにします。最初の 1 回は 30 秒ほどかかります。Python 3.11 以上と `bash` が必要です（Linux、macOS）。claude.ai や Cowork では動きません
-  - pip：`pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.9.1"`（Python 3.11 以上）
+  - pip：`pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.11.0"`（Python 3.11 以上）
   - コンテナ：`ghcr.io/ddbj/ddbj-submission-tools:<version>`
 - [ddbj-validator](https://github.com/ddbj/ddbj-validator)（必須。`validate-mss` で使う）
   - コンテナ：`ghcr.io/ddbj/ddbj-validator`、または pip（リポジトリの README を参照）
@@ -102,6 +104,8 @@ Skills for preparing and checking DDBJ nucleotide sequence submission files (MSS
 |---|---|
 | `prepare-mss-inputs` | Asks what you are submitting and what data you have, picks the tool, and writes its input files with you (common JSON, sequence role file, gff2mss config, ...) |
 | `gff-to-mss` | Turns a gene predictor's GFF/GTF into canonical GFF3 and converts it to MSS `.ann` + FASTA |
+| `gff-rename-ids` | Merges GFF3 files from several tools and renames IDs to `chr1_gene12-mRNA2-exon3` (with an old -> new ID table) |
+| `gff-check-accessions` | Finds other databases' accessions (RefSeq, Ensembl, ...) in GFF3 ID, Name and Dbxref |
 | `validate-mss` | Runs ddbj-validator on `.ann` + FASTA, reads the reports, and summarizes what to do next |
 | `mark-partial-ends` | Marks CDS ends without a start/stop codon and mRNA ends at a CDS end (no UTR) as partial |
 | `submission-cards` | Looks up "cards" written by DDBJ curators — how to check and fix a validator finding or a file problem |
@@ -156,7 +160,7 @@ git clone https://github.com/ddbj/ddbj-submission-skills.git
 
 - [ddbj-submission-tools](https://github.com/ddbj/ddbj-submission-tools) 0.1.5 or later, in one of these ways
   - **Claude Code plugin** (recommended): `/plugin install ddbj-submission-tools@ddbj-submission-skills`. At session start it installs a pinned version (now v0.8.0) into the plugin's data directory and puts its commands (`gff2mss`, `ann_fix`, ...) on PATH. The first time takes about 30 seconds. Needs Python 3.11+ and `bash` (Linux, macOS). Does not run in claude.ai or Cowork
-  - pip: `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.9.1"` (Python 3.11+)
+  - pip: `pip install "git+https://github.com/ddbj/ddbj-submission-tools@v0.11.0"` (Python 3.11+)
   - container: `ghcr.io/ddbj/ddbj-submission-tools:<version>`
 - [ddbj-validator](https://github.com/ddbj/ddbj-validator) (required; used by `validate-mss`)
   - container: `ghcr.io/ddbj/ddbj-validator`, or pip (see its README)
