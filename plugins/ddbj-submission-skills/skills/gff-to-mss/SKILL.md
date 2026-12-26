@@ -16,6 +16,7 @@ Make the GFF canonical, check it, repair what is safe, convert with `gff2mss`, t
 ## Procedure
 
 0. **Copy** the GFF and FASTA into a work directory. Check that the GFF seqids equal the FASTA sequence names (`grep '^>'` vs column 1). FASTA names become the MSS entry names; if they should be renamed, rename both files consistently now and tell the submitter.
+   - **Product names in a separate table** (functional annotation from eggNOG-mapper, InterProScan, BLAST, or the submitter's own list): write them into the GFF with `gff_set_product --gff IN.gff3 --table products.tsv --out with_product.gff3`. The table is 2 columns (ID, product); the ID may be a CDS, transcript or gene ID of this GFF, and the product goes on the CDS as in INSDC GFF. Do this before renaming IDs. Exit status 1 lists IDs not in the GFF and non-ASCII names (skipped): fix the table, do not drop them silently.
    - **Several GFF files** (gene predictor + tRNAscan-SE + barrnap, ...) or **IDs from another database** (`gff_check_accessions IN.gff3` exits 1): after step 1, merge and rename them with the `gff-rename-ids` skill and continue with `merged.gff3`. Never `cat` GFF files together.
 1. **Raw gene-predictor output only:** `gff_from_tool <tool> IN.gff --out std.gff3 --report tool.txt`. Run `gff_from_tool` with no arguments to list the tools. Skip for files that already are gene → mRNA → CDS/exon GFF3.
 2. **Normalize:** `gff_normalize --gff IN.gff3 --fasta GENOME.fa --taxid <NCBI taxid of the organism> --out norm.gff3 --report normalize.txt`. Look up the taxid of the organism in the common JSON (NCBI Taxonomy); without it `gff_validate` stops with `missing-species-taxid`. Read the report.
@@ -33,7 +34,7 @@ Make the GFF canonical, check it, repair what is safe, convert with `gff2mss`, t
 |---|---|
 | The GFF already has `locus_tag` attributes | gff2mss keeps them and then ignores `[locus_tag] prefix` without a warning (the validator does not check the prefix either). Keep them, or remove them so new tags with the submitter's prefix are assigned? Never strip them silently |
 | Seqids look like INSDC/RefSeq accessions (`BDQV01000200.1`, `NC_001133.9`, `NW_…`), FASTA headers read like a database record ("… complete sequence"), or the GFF has `protein_id` values | The data may already be public. Is this a new submission of the submitter's own data? Should entries get the submitter's own names? |
-| Functional descriptions are only in `Note`/`description` | gff2mss writes `product` from the `product` attribute or the `[product] map` TSV; otherwise `hypothetical protein`. Offer a product map |
+| Functional descriptions are only in `Note`/`description`, or in a separate table | gff2mss writes `product` from the `[product] map` TSV, else the CDS `product`, else the mRNA `product`; otherwise `hypothetical protein`. Offer a table for `gff_set_product`. After converting, check the names with `python -m ddbj_submission_tools.nuc.check.review OUT.ann` (uncertainty words, EC numbers, accession-like tokens, ...) and agree on fixes with the submitter |
 | Several transcripts per gene | `[transcript] mode`: `nonredundant` (default), `minimal`, `full` |
 | Validator warnings about gene models (very short introns, shared exons, duplicate locus_tags) | Report them with the coordinates; the fix is a biological decision |
 
